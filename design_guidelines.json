@@ -1,0 +1,197 @@
+{
+  "project_info": {
+    "domain": "3D Printing Business Management",
+    "app_type": "Expo React Native Mobile App",
+    "theme": "Dark",
+    "archetype": "Archetype 2: Performance Pro (Modified for Maker/Tech context)",
+    "description": "A modern, minimalist, dark-themed control center with vibrant accents. It feels like a high-end tool a maker would love to use, designed for precision and efficiency.",
+    "language": "es"
+  },
+  "colors": {
+    "background": {
+      "base": "#0A0A0A",
+      "surface": "#141414",
+      "surface_elevated": "#1C1C1C"
+    },
+    "text": {
+      "primary": "#FFFFFF",
+      "secondary": "#A3A3A3",
+      "tertiary": "#737373",
+      "inverse": "#000000"
+    },
+    "accents": {
+      "primary": "#00FFCC",
+      "primary_hover": "#33FFD6",
+      "secondary": "#FF007F",
+      "secondary_hover": "#FF3399"
+    },
+    "status": {
+      "pending": "#FFC107",
+      "in_progress": "#00FFCC",
+      "completed": "#10B981",
+      "error": "#FF3B30"
+    },
+    "borders": {
+      "default": "rgba(255, 255, 255, 0.1)",
+      "focus": "#00FFCC"
+    }
+  },
+  "typography": {
+    "strategy": "Tech/Precision (Outfit for Headings, Manrope for Body). Do NOT use Inter, Roboto, or Space Grotesk.",
+    "fonts": {
+      "heading": "Outfit, sans-serif",
+      "body": "Manrope, sans-serif"
+    },
+    "sizes": {
+      "h1": { "fontSize": 32, "lineHeight": 40, "letterSpacing": -1, "fontWeight": "800" },
+      "h2": { "fontSize": 24, "lineHeight": 32, "letterSpacing": -0.5, "fontWeight": "700" },
+      "h3": { "fontSize": 20, "lineHeight": 28, "letterSpacing": 0, "fontWeight": "600" },
+      "body_large": { "fontSize": 16, "lineHeight": 24, "fontWeight": "500" },
+      "body_base": { "fontSize": 14, "lineHeight": 20, "fontWeight": "400" },
+      "label_small": { "fontSize": 12, "lineHeight": 16, "fontWeight": "600", "textTransform": "uppercase", "letterSpacing": 1 }
+    }
+  },
+  "layout_and_spacing": {
+    "strategy": "Dense, cardless or sharp borders. Optical alignment over geometrical. Use pure flexbox or NativeWind/Tailwind utility classes.",
+    "spacing_scale": {
+      "xs": 4,
+      "sm": 8,
+      "md": 16,
+      "lg": 24,
+      "xl": 32,
+      "xxl": 48
+    },
+    "borders": {
+      "radius_sm": 4,
+      "radius_md": 8,
+      "radius_lg": 12,
+      "radius_full": 9999
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": {
+        "backgroundColor": "#00FFCC",
+        "color": "#000000",
+        "borderRadius": 4,
+        "paddingVertical": 16,
+        "paddingHorizontal": 24,
+        "fontWeight": "700"
+      },
+      "secondary": {
+        "backgroundColor": "transparent",
+        "color": "#FFFFFF",
+        "borderWidth": 1,
+        "borderColor": "rgba(255, 255, 255, 0.2)",
+        "borderRadius": 4,
+        "paddingVertical": 16,
+        "paddingHorizontal": 24
+      }
+    },
+    "cards": {
+      "style": "Flat backgrounds (#141414), 1px solid border (rgba(255, 255, 255, 0.1)). NO heavy drop shadows. Crisp and technical.",
+      "padding": 16,
+      "borderRadius": 8
+    },
+    "inputs": {
+      "backgroundColor": "#0A0A0A",
+      "borderWidth": 1,
+      "borderColor": "rgba(255, 255, 255, 0.2)",
+      "borderRadius": 4,
+      "padding": 16,
+      "color": "#FFFFFF",
+      "placeholderColor": "#737373"
+    },
+    "navigation_bar": {
+      "backgroundColor": "rgba(10, 10, 10, 0.9)",
+      "activeColor": "#00FFCC",
+      "inactiveColor": "#737373",
+      "blurEffect": "dark"
+    }
+  },
+  "screens": {
+    "login": {
+      "layout": "Full screen background image overlay, bottom aligned login card. Google Auth Button as primary.",
+      "ui_text": {
+        "title": "Bienvenido a MakerHub",
+        "subtitle": "Gestión de impresión 3D",
+        "google_btn": "Continuar con Google"
+      }
+    },
+    "home_dashboard": {
+      "layout": "Control Room Grid (Flex wrap). Top stats row, followed by recent jobs list.",
+      "ui_text": {
+        "title": "Resumen",
+        "active_jobs": "Trabajos en curso",
+        "pending_jobs": "Pendientes",
+        "completed": "Completados",
+        "revenue": "Ingresos Totales",
+        "filament": "Filamento Restante"
+      }
+    },
+    "jobs_management": {
+      "layout": "List view with sharp cards. Floating Action Button (FAB) for new job.",
+      "ui_text": {
+        "title": "Trabajos",
+        "status_pending": "Pendiente",
+        "status_in_progress": "En Curso",
+        "status_completed": "Completado",
+        "btn_add": "Nuevo Trabajo"
+      }
+    },
+    "inventory": {
+      "layout": "Grid list of filament spools displaying color swatch, material (PLA/PETG/ABS), and remaining weight.",
+      "ui_text": {
+        "title": "Inventario",
+        "material": "Material",
+        "weight_remaining": "Peso restante (g)",
+        "add_spool": "Añadir Bobina"
+      }
+    },
+    "pricing_calculator": {
+      "layout": "Form layout with dynamic total calculation at the bottom.",
+      "ui_text": {
+        "title": "Calculadora",
+        "print_time": "Tiempo de impresión (h)",
+        "material_used": "Material usado (g)",
+        "failure_rate": "Tasa de fallo (%)",
+        "generate_receipt": "Generar Recibo (WhatsApp)"
+      }
+    },
+    "settings": {
+      "layout": "List view of toggle settings and profile data.",
+      "ui_text": {
+        "title": "Configuración",
+        "business_profile": "Perfil del Negocio",
+        "pricing_formula": "Fórmula de cobro"
+      }
+    }
+  },
+  "icons_and_assets": {
+    "strategy": "Use Lucide Icons (lucide-react-native) or Phosphor Icons for a technical, crisp look.",
+    "images": {
+      "auth_background": "https://images.pexels.com/photos/29506609/pexels-photo-29506609.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "logo_placeholder": "Use a vector minimal 3D cube icon (Phosphor/Lucide) paired with text. No placeholder image URLs."
+    }
+  },
+  "interactions_and_motion": {
+    "hover_states": "For React Native, utilize activeOpacity={0.7} on TouchableOpacity, or Reanimated for scale-down effects on press.",
+    "page_transitions": "Standard slide-in (iOS) or fade-through (Android) navigation.",
+    "accessibility": "Ensure contrast ratios. Labels for screen readers on all icon-only buttons."
+  },
+  "testing": {
+    "attributes_rule": "All interactive and key informational elements MUST include a 'data-testid' (and 'testID' for native components) attribute (e.g., testID='login-google-button'). Use kebab-case and role-based naming."
+  },
+  "instructions_to_main_agent": [
+    "Use Expo (React Native) with NativeWind (Tailwind) or StyleSheet for styling.",
+    "All UI text MUST be in Spanish.",
+    "Strictly follow the Dark Theme colors (Deep Obsidian background, Neon Cyan accents). Do NOT introduce random colors like teal or purple.",
+    "Avoid generic 'Card' components with heavy shadows. Use flat, sharp 1px borders.",
+    "Use standard React Native components (View, Text, TextInput, TouchableOpacity) styled according to these tokens.",
+    "For the Google Auth, use Expo AuthSession or standard Firebase/Supabase auth if requested.",
+    "Implement WhatsApp integration via Linking API (Linking.openURL('whatsapp://send?text=...')).",
+    "Never use generic placeholders (via.placeholder.com). Use the provided image for the login background.",
+    "For the UI fonts, use expo-font to load 'Outfit' and 'Manrope'. If unavailable, fallback to system sans-serif but avoid generic Inter vibes.",
+    "Ensure the layout breathes: Generous padding inside containers (`p-4` to `p-6` equivalent) while maintaining high contrast."
+  ]
+}
