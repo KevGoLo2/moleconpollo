@@ -1,0 +1,44 @@
+{
+  "summary": "First iteration testing of MakerHub 3D (Expo + FastAPI + MongoDB). Backend: 20/20 pytest tests passed including auth/me, jobs CRUD with pricing formula verification (147.5 expected for 100g/2h/0%/$300/kg/$40hr/$4energy/25% margin), filament auto-deduction on completion (no double-deduct on re-complete), filaments CRUD, settings GET/PUT persistence, dashboard summary, and receipt formatting. Frontend (mobile viewport 390x844): manual token login via login-manual-token + login-manual-submit works, dashboard shows revenue card and 4 stat cards (in_progress/pending/completed/filament), all 5 tabs (Resumen, Trabajos, Inventario, Calcular, Ajustes) navigate correctly, FAB → /job/new form opens and creates a job (TEST_UI_Job, total $82.50) which appears in list and routes to detail, calculator computes total live and saves+opens receipt screen with copy/share/whatsapp buttons and formatted text, settings persist (business_name + accent color saved). No red screen errors.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "global", "issues": ["Console warnings: 'shadow*' style props deprecated, use 'boxShadow'; 'props.pointerEvents is deprecated, use style.pointerEvents'. Cosmetic only — does not affect functionality."]}
+    ],
+    "react_native_issues": [
+      {"component": "package versions", "issue": "Expo doctor reports incompatibilities: @react-native-async-storage/async-storage@3.0.2 (expected 2.2.0), expo-clipboard@55.0.13 (expected ~8.0.8), expo-secure-store@55.0.13 (expected ~15.0.8). App still works but main agent should align versions to avoid runtime issues."}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_makerhub_api.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Optional: replace shadow* style props with boxShadow for web compatibility (cosmetic warning).",
+    "Optional: align expo-clipboard / expo-secure-store / async-storage versions per `expo doctor` recommendations."
+  ],
+  "critical_code_review_comments": [
+    "server.py is single-file (~570 lines) — acceptable for current size but consider splitting into routers (auth, jobs, filaments, settings, dashboard) if it grows past 700 lines.",
+    "_calc_total: when filament_id is set but filament was deleted, falls back to cost_per_kg=0 silently. Consider warning or 400 response.",
+    "Auto-deduction on status=completed correctly uses transition guard (existing.status != completed) so re-saving completed job does not double-deduct (verified via test).",
+    "All endpoints exclude `_id` correctly (`{_id: 0}` projection used).",
+    "All interactive UI elements have testID — good coverage.",
+    "@app.on_event is deprecated in FastAPI; consider lifespan handlers (non-blocking)."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_makerhub_api.py (created)",
+    "/app/test_reports/pytest/pytest_results.xml (generated)",
+    "/app/test_reports/iteration_1.json (created)"
+  ],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "Re-seeded test user 'test-user-makerhub' and session 'test_session_makerhub_2026' via mongosh per /app/memory/test_credentials.md. All TEST_-prefixed jobs/filaments cleaned up after run.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Use Bearer token 'test_session_makerhub_2026' (user_id 'test-user-makerhub'). For web preview UI tests, easiest path: page.evaluate(\"localStorage.setItem('session_token','test_session_makerhub_2026')\") then reload — bypasses login screen. Otherwise tap '¿Tienes un token de acceso?' and use testIDs login-manual-token + login-manual-submit. Backend pytest at /app/backend/tests/test_makerhub_api.py covers all 20 critical paths and is ready for regression. Pricing formula reference: total = (grams/1000*cost_per_kg + hours*hourly_rate + hours*energy_cost + extra_cost) * (1+failure_rate/100) * (1+profit_margin/100); custom_price>0 overrides.",
+  "rca_of_issue": "N/A — no issues found."
+}
