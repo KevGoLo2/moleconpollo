@@ -445,8 +445,16 @@ async def update_settings(
 @api_router.get("/dashboard/summary")
 async def dashboard_summary(authorization: Optional[str] = Header(None)):
     user = await get_current_user(authorization)
-    pipeline_jobs = await db.jobs.find({"user_id": user.user_id}, {"_id": 0}).to_list(2000)
-    filaments = await db.filaments.find({"user_id": user.user_id}, {"_id": 0}).to_list(1000)
+    pipeline_jobs = await db.jobs.find(
+        {"user_id": user.user_id},
+        {"_id": 0, "id": 1, "status": 1, "total_price": 1, "created_at": 1,
+         "title": 1, "client_name": 1, "filament_grams": 1, "print_hours": 1},
+    ).to_list(2000)
+    filaments = await db.filaments.find(
+        {"user_id": user.user_id},
+        {"_id": 0, "id": 1, "remaining_grams": 1, "total_grams": 1,
+         "name": 1, "material": 1, "color": 1, "color_hex": 1},
+    ).to_list(1000)
 
     pending = [j for j in pipeline_jobs if j["status"] == "pending"]
     in_progress = [j for j in pipeline_jobs if j["status"] == "in_progress"]
